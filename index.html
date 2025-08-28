@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>NovaLearn — LMS Demo (Final)</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="logo">Nova<span>Learn</span></div>
+    <nav class="nav">
+      <a href="#home" class="nav-link">Home</a>
+      <a href="#courses" class="nav-link">Courses</a>
+      <a href="#dashboard" class="nav-link">Dashboard</a>
+      <a href="#about" class="nav-link">About</a>
+      <a href="#contact" class="nav-link">Contact</a>
+    </nav>
+    <div class="header-actions">
+      <button id="themeToggle" class="btn small">Dark</button>
+      <button id="openAuth" class="btn primary">Login</button>
+    </div>
+  </header>
+
+  <main id="app">
+    <section id="home" class="hero">
+      <div class="hero-inner container">
+        <h1>Learn. Practice. Grow.</h1>
+        <p>Responsive LMS demo — signup, profile pic, enroll, quizzes.</p>
+        <a href="#courses" class="btn cta">Get Started</a>
+      </div>
+    </section>
+
+    <section id="courses" class="section container">
+      <h2>Courses</h2>
+      <div id="coursesGrid" class="courses-grid"></div>
+    </section>
+
+    <section id="dashboard" class="section container">
+      <div class="dashboard-wrap">
+        <aside class="sidebar">
+          <div class="profile-area">
+            <div id="profilePicWrap" class="profile-pic">U</div>
+            <div id="profileName" class="profile-name">Guest</div>
+          </div>
+          <nav class="side-nav">
+            <button class="side-link" data-target="profile">Profile</button>
+            <button class="side-link" data-target="mycourses">Courses</button>
+            <button class="side-link" data-target="progress">Progress</button>
+            <button class="side-link" data-target="settings">Settings</button>
+            <button id="logoutBtn" class="side-link">Logout</button>
+          </nav>
+        </aside>
+
+        <main class="main-area">
+          <div id="dashboardContent">
+            <h3>Welcome, <span id="welcomeName">Guest</span></h3>
+            <div class="cards-row">
+              <div class="card small">
+                <h4>Enrolled</h4>
+                <div id="enrolledCount">0</div>
+              </div>
+              <div class="card small">
+                <h4>Completed Quizzes</h4>
+                <div id="completedQuizzes">0</div>
+              </div>
+              <div class="card small">
+                <h4>Overall Progress</h4>
+                <div class="progress-small"><div id="overallProgressBar" class="progress-fill" style="width:0%"></div></div>
+              </div>
+            </div>
+
+            <div id="mainPanel">
+              <p>Select a section from the sidebar to view details.</p>
+            </div>
+          </div>
+        </main>
+      </div>
+    </section>
+
+    <section id="about" class="section alt container">
+      <h2>About NovaLearn</h2>
+      <p>Demo LMS — responsive, optimized, profile pic, enrollment & basic quizzes.</p>
+    </section>
+
+    <section id="contact" class="section container">
+      <h2>Contact</h2>
+      <form id="contactForm" class="contact-form">
+        <input type="text" id="cname" placeholder="Name" required>
+        <input type="email" id="cemail" placeholder="Email" required>
+        <textarea id="cmessage" placeholder="Message" rows="4" required></textarea>
+        <button class="btn primary" type="submit">Send</button>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">© NovaLearn • Demo LMS</div>
+  </footer>
+
+  <!-- Auth Modal -->
+  <div id="authModal" class="modal hidden">
+    <div class="modal-panel">
+      <button class="close-modal" id="closeAuth">✕</button>
+      <div class="auth-tabs">
+        <button class="tab active" data-tab="login">Login</button>
+        <button class="tab" data-tab="signup">Signup</button>
+      </div>
+
+      <form id="loginForm" class="auth-form">
+        <input type="email" id="loginEmail" placeholder="Email" required>
+        <input type="password" id="loginPass" placeholder="Password" required>
+        <button class="btn primary" type="submit">Login</button>
+      </form>
+
+      <form id="signupForm" class="auth-form hidden">
+        <input type="text" id="signupName" placeholder="Full name" required>
+        <input type="email" id="signupEmail" placeholder="Email" required>
+        <input type="password" id="signupPass" placeholder="Password" required>
+        <label class="file-label">Profile Picture
+          <input type="file" id="profileImage" accept="image/*">
+        </label>
+        <button class="btn primary" type="submit">Sign up</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Quiz Modal -->
+  <div id="quizModal" class="modal hidden">
+    <div class="modal-panel quiz-panel">
+      <button class="close-modal" id="closeQuiz">✕</button>
+      <div id="quizInner"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
